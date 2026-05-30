@@ -25,7 +25,7 @@ WORKDIR="${HOME}/domains/${USERNAME}.${address}/logs"
 devil www add ${USERNAME}.${address} php > /dev/null 2>&1
 FILE_PATH="${HOME}/domains/${USERNAME}.${address}/public_html"
 [ -d "$FILE_PATH" ] || mkdir -p "$FILE_PATH"
-[ -d "$WORKDIR" ] || (mkdir -p "$WORKDIR" && chmod 777 "$WORKDIR")
+[ -d "$WORKDIR" ] || (mkdir -p "$WORKDIR" && chmod 750 "$WORKDIR")
 devil binexec on >/dev/null 2>&1
 curl -sk "http://${snb}.${USERNAME}.${hona}.net/up" > /dev/null 2>&1
 
@@ -1417,10 +1417,9 @@ if [[ ":$PATH:" != *":$HOME/bin:"* ]]; then
 fi
 if [ "$hona" = "serv00" ]; then
 curl -sL https://raw.githubusercontent.com/yonggekkk/sing-box-yg/main/app.js -o "$keep_path"/app.js
-sed -i '' "15s/name/$snb/g" "$keep_path"/app.js
-sed -i '' "59s/key/$UUID/g" "$keep_path"/app.js
-sed -i '' "90s/name/$USERNAME/g" "$keep_path"/app.js
-sed -i '' "90s/where/$snb/g" "$keep_path"/app.js
+sed -i '' "46s/name/$snb/g" "$keep_path"/app.js
+sed -i '' "116s/name/$USERNAME/g" "$keep_path"/app.js
+sed -i '' "116s/where/$snb/g" "$keep_path"/app.js
 curl -sSL https://raw.githubusercontent.com/yonggekkk/sing-box-yg/main/serv00keep.sh -o serv00keep.sh && chmod +x serv00keep.sh
 fi
 curl -sL https://raw.githubusercontent.com/yonggekkk/sing-box-yg/main/index.html -o "$FILE_PATH"/index.html

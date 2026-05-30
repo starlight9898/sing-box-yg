@@ -10,7 +10,7 @@ jobs:
     env:
       ACCOUNTS: >
         [
-        {"SSH_USER":"123456789", "SSH_PASS":"123456", "HOST":"sxxx.serv00.com"}
+        {"SSH_USER":"你的serv00账号名", "SSH_PASS":"你的serv00账号密码", "HOST":"sxxx.serv00.com"}
         ]
     steps:
       - name: Checkout Repository
